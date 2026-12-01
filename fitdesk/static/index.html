@@ -1,0 +1,2215 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ENJOY FIT DESK · Reception & Management Platform</title>
+  <link rel="icon" type="image/png" sizes="256x256" href="/static/icona.png">
+  <link rel="shortcut icon" type="image/x-icon" href="/static/icona.ico">
+  <style>
+    /* ============================================================
+       SISTEMA TEMI DINAMICI: DARK / SLATE / LIGHT (OPZIONE C)
+       ============================================================ */
+    :root, [data-theme="dark"] {
+      --bg-main: #0c0e12;
+      --bg-sidebar: #12151c;
+      --bg-card: #181b24;
+      --bg-card-hover: #202430;
+      --bg-subtle-dark: #13151c;
+      --border: #262b3a;
+      --gold: #D4AF37;
+      --gold-hover: #E5BE48;
+      --gold-subtle: rgba(212, 175, 55, 0.15);
+      --text-primary: #FFFFFF;
+      --text-secondary: #9CA3AF;
+      --text-muted: #6B7280;
+      --success: #10B981;
+      --success-bg: rgba(16, 185, 129, 0.18);
+      --warning: #F59E0B;
+      --warning-bg: rgba(245, 158, 11, 0.18);
+      --danger: #EF4444;
+      --danger-bg: rgba(239, 68, 68, 0.18);
+      --info: #3B82F6;
+      --info-bg: rgba(59, 130, 246, 0.18);
+      --purple: #A855F7;
+      --purple-bg: rgba(168, 85, 247, 0.18);
+      --logo-box-bg: linear-gradient(180deg, rgba(212, 175, 55, 0.08) 0%, rgba(18, 21, 28, 0.4) 100%);
+    }
+
+    [data-theme="slate"] {
+      --bg-main: #1c202a;
+      --bg-sidebar: #232836;
+      --bg-card: #2a3042;
+      --bg-card-hover: #333b50;
+      --bg-subtle-dark: #202432;
+      --border: #3c455d;
+      --gold: #e5b93b;
+      --gold-hover: #f3cb52;
+      --gold-subtle: rgba(229, 185, 59, 0.18);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.22);
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.22);
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.22);
+      --info: #60a5fa;
+      --info-bg: rgba(59, 130, 246, 0.22);
+      --purple: #c084fc;
+      --purple-bg: rgba(168, 85, 247, 0.22);
+      --logo-box-bg: linear-gradient(180deg, rgba(229, 185, 59, 0.12) 0%, rgba(35, 40, 54, 0.8) 100%);
+    }
+
+    [data-theme="light"] {
+      --bg-main: #f1f5f9;
+      --bg-sidebar: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafc;
+      --bg-subtle-dark: #f8fafc;
+      --border: #cbd5e1;
+      --gold: #b48608;
+      --gold-hover: #966e04;
+      --gold-subtle: rgba(180, 134, 8, 0.12);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --success: #059669;
+      --success-bg: rgba(5, 150, 105, 0.12);
+      --warning: #d97706;
+      --warning-bg: rgba(217, 119, 6, 0.14);
+      --danger: #dc2626;
+      --danger-bg: rgba(220, 38, 38, 0.12);
+      --info: #2563eb;
+      --info-bg: rgba(37, 99, 235, 0.12);
+      --purple: #9333ea;
+      --purple-bg: rgba(147, 51, 234, 0.12);
+      --logo-box-bg: linear-gradient(180deg, #181b24 0%, #12151c 100%);
+    }
+
+    [data-theme="light"] .brand-box {
+      background: var(--logo-box-bg) !important;
+      border-bottom: 2px solid var(--border);
+    }
+    [data-theme="light"] .brand-title {
+      color: #D4AF37 !important;
+    }
+    [data-theme="light"] .brand-sub {
+      color: #cbd5e1 !important;
+    }
+    [data-theme="light"] .sidebar-credits {
+      color: #64748b;
+    }
+    [data-theme="light"] .sidebar-credits div:nth-child(2) {
+      color: #0f172a !important;
+    }
+    [data-theme="light"] th {
+      color: #334155 !important;
+      border-bottom: 2px solid var(--border) !important;
+      background: #f1f5f9 !important;
+    }
+    [data-theme="light"] .member-name {
+      color: #0f172a !important;
+    }
+    [data-theme="light"] .member-euro {
+      color: #b48608 !important;
+    }
+    [data-theme="light"] .btn-gold {
+      background: #b48608 !important;
+      color: #ffffff !important;
+    }
+    [data-theme="light"] .btn-gold:hover {
+      background: #966e04 !important;
+    }
+    [data-theme="light"] .badge.gray {
+      background: #e2e8f0 !important;
+      color: #475569 !important;
+      border-color: #cbd5e1 !important;
+    }
+    [data-theme="light"] .btn-edit {
+      background: #e2e8f0 !important;
+      color: #0f172a !important;
+    }
+    [data-theme="light"] .btn-edit:hover {
+      background: #b48608 !important;
+      color: #fff !important;
+    }
+    [data-theme="light"] .renew-plan-card {
+      background: #f8fafc !important;
+    }
+    [data-theme="light"] .renew-plan-name {
+      color: #0f172a !important;
+    }
+    [data-theme="light"] .stats-card .val {
+      color: #b48608 !important;
+    }
+    [data-theme="light"] .progress-bar-bg {
+      background: #e2e8f0 !important;
+    }
+    [data-theme="light"] .progress-bar-fill {
+      background: #b48608 !important;
+    }
+    [data-theme="light"] .modal-card {
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15) !important;
+    }
+    [data-theme="light"] .win-btn {
+      color: #0f172a !important;
+    }
+    [data-theme="light"] .win-btn:hover {
+      background: #e2e8f0 !important;
+    }
+    [data-theme="light"] .status-pill {
+      background: rgba(16, 185, 129, 0.1) !important;
+      border-color: rgba(16, 185, 129, 0.3) !important;
+    }
+    [data-theme="light"] .nav-btn:hover {
+      background-color: #f1f5f9 !important;
+      color: #0f172a !important;
+    }
+    [data-theme="light"] .nav-btn.active {
+      background-color: rgba(180, 134, 8, 0.1) !important;
+      color: #b48608 !important;
+      border-color: rgba(180, 134, 8, 0.3) !important;
+    }
+    [data-theme="light"] .search-input-box {
+      background: #ffffff !important;
+    }
+    [data-theme="light"] .search-input-box input {
+      color: #0f172a !important;
+    }
+    [data-theme="light"] .checkin-input-box {
+      background: #ffffff !important;
+    }
+    [data-theme="light"] .checkin-input-box input {
+      color: #0f172a !important;
+    }
+    [data-theme="light"] .form-control {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+    [data-theme="light"] .btn-quick {
+      background: #f1f5f9 !important;
+      color: #475569 !important;
+      border-color: #cbd5e1 !important;
+    }
+    [data-theme="light"] .btn-quick:hover {
+      background: #b48608 !important;
+      color: #ffffff !important;
+      border-color: #b48608 !important;
+    }
+    [data-theme="light"] .pag-btn {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+    [data-theme="light"] .tab-btn.active {
+      background: rgba(180, 134, 8, 0.12) !important;
+      color: #b48608 !important;
+      border-color: #b48608 !important;
+    }
+
+    /* THEME SWITCHER */
+    .theme-switcher-box {
+      display: flex;
+      align-items: center;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .theme-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .theme-btn:hover {
+      color: var(--text-primary);
+      background: var(--bg-card-hover);
+    }
+    .theme-btn.active {
+      background: var(--gold);
+      color: #0c0e12;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+    [data-theme="light"] .theme-btn.active {
+      background: var(--gold) !important;
+      color: #ffffff !important;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; }
+    body { background-color: var(--bg-main); color: var(--text-primary); display: flex; height: 100vh; overflow: hidden; user-select: none; }
+
+    /* SIDEBAR */
+    aside { width: 260px; background-color: var(--bg-sidebar); border-right: 1px solid var(--border); display: flex; flex-direction: column; flex-shrink: 0; }
+    .brand-box {
+      padding: 18px 14px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.08) 0%, rgba(18, 21, 28, 0.4) 100%);
+    }
+    .brand-logo-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2px 0;
+    }
+    .brand-logo-full {
+      width: 205px;
+      max-width: 100%;
+      height: auto;
+      max-height: 108px;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 16px rgba(212, 175, 55, 0.3));
+      border-radius: 6px;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .brand-logo-full:hover {
+      transform: scale(1.02);
+      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 22px rgba(212, 175, 55, 0.5));
+    }
+    .brand-text-block {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .brand-title { font-size: 16px; font-weight: 800; color: var(--gold); letter-spacing: 0.8px; }
+    .brand-sub { font-size: 10px; color: var(--text-secondary); text-transform: uppercase; font-weight: 700; letter-spacing: 0.4px; }
+
+    nav { padding: 14px 10px; flex: 1; display: flex; flex-direction: column; gap: 5px; overflow-y: auto; }
+    .nav-btn { display: flex; align-items: center; gap: 11px; width: 100%; padding: 10px 13px; background: transparent; border: none; color: var(--text-secondary); border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; text-align: left; transition: all 0.15s ease; }
+    .nav-btn:hover { background-color: var(--bg-card); color: var(--text-primary); }
+    .nav-btn.active { background-color: var(--gold-subtle); color: var(--gold); border: 1px solid rgba(212, 175, 55, 0.3); }
+    .nav-btn .icon { font-size: 16px; }
+
+    .sidebar-footer { padding: 14px 16px; border-top: 1px solid var(--border); font-size: 11px; color: var(--text-muted); display: flex; flex-direction: column; gap: 8px; }
+    .sidebar-credits { line-height: 1.4; }
+    .btn-info-release { background: var(--bg-card); border: 1px solid var(--border); color: var(--gold); padding: 7px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; text-align: center; transition: all 0.15s; }
+    .btn-info-release:hover { background: var(--gold); color: #000; }
+
+    /* MAIN CONTENT WRAPPER */
+    main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+    /* HEADER */
+    header { height: 65px; background-color: var(--bg-sidebar); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; flex-shrink: 0; }
+    .header-left { display: flex; align-items: center; gap: 20px; }
+    .live-clock { font-size: 13px; font-weight: 700; color: var(--text-secondary); }
+    .status-pill { display: flex; align-items: center; gap: 6px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3); color: var(--success); padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+
+    .header-right { display: flex; align-items: center; gap: 12px; }
+    .op-badge { display: flex; align-items: center; gap: 10px; background: var(--bg-card); padding: 5px 12px; border-radius: 8px; border: 1px solid var(--border); font-size: 12px; }
+    .op-name { font-weight: 700; color: var(--gold); }
+    .btn-switch-op { background: var(--border); border: none; color: var(--text-primary); padding: 4px 8px; border-radius: 5px; font-size: 11px; cursor: pointer; }
+    .btn-switch-op:hover { background: var(--gold); color: #000; }
+
+    .window-controls { display: flex; align-items: center; gap: 6px; }
+    .win-btn { width: 34px; height: 34px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-primary); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px; transition: all 0.15s; }
+    .win-btn:hover { background: var(--border); }
+    .win-btn.close:hover { background: var(--danger); border-color: var(--danger); }
+
+    /* CONTENT SECTIONS */
+    .view-container { flex: 1; overflow-y: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 18px; }
+    .view-section { display: none; flex-direction: column; gap: 18px; }
+    .view-section.active { display: flex; }
+
+    /* KPI CARDS (SEMAFORI) */
+    .kpi-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; }
+    .kpi-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; cursor: pointer; position: relative; overflow: hidden; transition: all 0.2s; }
+    .kpi-card:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .kpi-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--card-color, var(--gold)); }
+    .kpi-card.active { border-color: var(--card-color, var(--gold)); background: var(--bg-card-hover); }
+    .kpi-top { display: flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 800; color: var(--text-secondary); text-transform: uppercase; }
+    .kpi-val { font-size: 24px; font-weight: 800; color: var(--card-color, var(--text-primary)); margin-top: 4px; }
+
+    /* TOOLBAR & SEARCH */
+    .toolbar-box { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 18px; }
+    .search-input-box { display: flex; align-items: center; gap: 10px; flex: 1; max-width: 550px; background: var(--bg-main); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; }
+    .search-input-box input { background: transparent; border: none; color: #fff; font-size: 13px; width: 100%; outline: none; }
+    
+    .toolbar-actions { display: flex; align-items: center; gap: 10px; }
+    .btn-gold { background: var(--gold); color: #0c0e12; border: none; border-radius: 8px; font-weight: 800; font-size: 12.5px; padding: 9px 16px; cursor: pointer; display: flex; align-items: center; gap: 7px; transition: all 0.15s; }
+    .btn-gold:hover { background: var(--gold-hover); }
+    .btn-subtle { background: var(--bg-main); color: var(--text-primary); border: 1px solid var(--border); border-radius: 8px; font-weight: 700; font-size: 12px; padding: 9px 13px; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+    .btn-subtle:hover { border-color: var(--gold); }
+
+    /* FILTER CHIPS */
+    .chips-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip { padding: 6px 14px; border-radius: 20px; font-size: 11px; font-weight: 700; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-secondary); cursor: pointer; transition: all 0.15s; }
+    .chip:hover { border-color: var(--gold); color: var(--text-primary); }
+    .chip.active { background: var(--gold-subtle); border-color: var(--gold); color: var(--gold); }
+
+    /* TABLE A TUTTA LARGHEZZA (ZERO SCROLL ORIZZONTALE) */
+    .table-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; width: 100%; }
+    .table-wrapper { overflow-x: hidden; max-height: calc(100vh - 380px); width: 100%; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 12px; table-layout: fixed; }
+    th { background: var(--table-header-bg, var(--bg-subtle-dark)); color: var(--text-secondary); font-size: 11px; font-weight: 800; text-transform: uppercase; padding: 11px 8px; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; letter-spacing: 0.5px; }
+    td { padding: 8px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; overflow: hidden; text-overflow: ellipsis; }
+    tr:hover { background-color: var(--bg-card-hover); }
+    .member-name { font-weight: 700; color: var(--text-primary); font-size: 12.5px; white-space: normal; line-height: 1.25; }
+    .member-euro { font-weight: 800; color: var(--gold); font-size: 12.5px; }
+
+    /* BADGES & INTERACTIVE TAGS */
+    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px; border-radius: 5px; font-size: 10px; font-weight: 700; border: 1px solid transparent; }
+    .badge.success { background: var(--success-bg); color: var(--success); border-color: var(--success); }
+    .badge.warning { background: var(--warning-bg); color: var(--warning); border-color: var(--warning); }
+    .badge.danger { background: var(--danger-bg); color: var(--danger); border-color: var(--danger); }
+    .badge.info { background: var(--info-bg); color: var(--info); border-color: var(--info); }
+    .badge.purple { background: var(--purple-bg); color: var(--purple); border-color: var(--purple); }
+    .badge.gold { background: var(--gold-subtle); color: var(--gold); border-color: var(--gold); }
+    .badge.gray { background: var(--bg-card-hover); color: var(--text-muted); border-color: var(--border); }
+
+    .tshirt-btn { cursor: pointer; transition: transform 0.15s, filter 0.15s; }
+    .tshirt-btn:hover { transform: scale(1.05); filter: brightness(1.2); }
+
+    .carnet-box { display: inline-flex; align-items: center; gap: 4px; }
+    .btn-carnet-sub { background: var(--gold); color: #000; border: none; font-size: 10px; font-weight: 800; border-radius: 3px; padding: 2px 5px; cursor: pointer; transition: all 0.15s; }
+    .btn-carnet-sub:hover { background: #fff; }
+
+    /* ACTION BUTTONS IN TABLE */
+    .action-btn-group { display: flex; align-items: center; gap: 4px; }
+    .btn-act { padding: 4px 7px; border-radius: 5px; font-size: 10.5px; font-weight: 700; border: none; cursor: pointer; transition: all 0.15s; }
+    .btn-renew { background: var(--success); color: #0c0e12; }
+    .btn-renew:hover { background: #059669; }
+    .btn-edit { background: var(--border); color: var(--text-primary); }
+    .btn-edit:hover { background: var(--gold); color: #000; }
+    .btn-del { background: var(--danger-bg); color: var(--danger); }
+    .btn-del:hover { background: var(--danger); color: #fff; }
+
+    /* PAGINATION */
+    .pag-bar { display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; background: var(--table-header-bg, var(--bg-subtle-dark)); border-top: 1px solid var(--border); font-size: 12px; color: var(--text-secondary); }
+    .pag-controls { display: flex; gap: 6px; }
+    .pag-btn { background: var(--bg-card); border: 1px solid var(--border); color: var(--text-primary); padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; }
+    .pag-btn:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+    .pag-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* CHECK-IN CARD */
+    .checkin-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; max-width: 820px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; gap: 20px; }
+    .checkin-input-box { background: var(--bg-main); border: 2px solid var(--border); border-radius: 10px; padding: 12px 18px; display: flex; align-items: center; gap: 12px; transition: border-color 0.2s; }
+    .checkin-input-box:focus-within { border-color: var(--gold); }
+    .checkin-input-box input { background: transparent; border: none; color: var(--text-primary); font-size: 16px; font-weight: 600; width: 100%; outline: none; }
+
+    .pass-banner { border-radius: 10px; padding: 20px; text-align: center; font-size: 20px; font-weight: 800; letter-spacing: 0.5px; transition: all 0.3s ease; }
+    .pass-banner.ALLOWED { background: rgba(16, 185, 129, 0.2); border: 2px solid var(--success); color: var(--success); }
+    .pass-banner.WARNING { background: rgba(245, 158, 11, 0.2); border: 2px solid var(--warning); color: var(--warning); }
+    .pass-banner.BLOCKED { background: rgba(239, 68, 68, 0.2); border: 2px solid var(--danger); color: var(--danger); }
+
+    /* STATS & BI CARDS */
+    .stats-kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .stats-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+    .stats-card .title { font-size: 11px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; }
+    .stats-card .val { font-size: 28px; font-weight: 800; color: var(--gold); }
+    .stats-card .sub { font-size: 11px; color: var(--text-muted); }
+
+    .progress-bar-bg { width: 100%; height: 10px; background: var(--bg-card-hover); border-radius: 5px; overflow: hidden; margin-top: 6px; border: 1px solid var(--border); }
+    .progress-bar-fill { height: 100%; background: var(--gold); border-radius: 5px; }
+
+    /* SETTINGS TABS & CARDS */
+    .settings-nav { display: flex; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .tab-btn { background: transparent; border: none; color: var(--text-secondary); padding: 8px 16px; font-size: 13px; font-weight: 700; border-radius: 6px; cursor: pointer; transition: all 0.15s; }
+    .tab-btn.active { background: var(--gold-subtle); color: var(--gold); border: 1px solid var(--gold); }
+    .tab-pane { display: none; flex-direction: column; gap: 16px; }
+    .tab-pane.active { display: flex; }
+
+    /* MODALS */
+    .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--modal-overlay-bg, rgba(0,0,0,0.85)); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 1000; }
+    .modal-card { background: var(--modal-card-bg, var(--bg-card)); border: 1px solid var(--gold); border-radius: 12px; width: 620px; max-width: 95%; max-height: 90vh; overflow-y: auto; display: flex; flex-direction: column; box-shadow: 0 20px 40px rgba(0,0,0,0.6); }
+    .modal-header { padding: 18px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .modal-title { font-size: 16px; font-weight: 800; color: var(--gold); }
+    .modal-body { padding: 20px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .modal-footer { padding: 16px 24px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px; background: var(--bg-subtle-dark); }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: span 2; }
+    .form-group label { font-size: 11px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; }
+    .form-control { background: var(--input-bg, var(--bg-main)); border: 1px solid var(--border); border-radius: 6px; padding: 9px 12px; color: var(--input-text, var(--text-primary)); font-size: 13px; outline: none; }
+    .form-control:focus { border-color: var(--gold); }
+    .quick-btn-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+    .btn-quick { background: var(--bg-card-hover); border: 1px solid var(--border); color: var(--text-secondary); border-radius: 4px; padding: 4px 8px; font-size: 10px; font-weight: 700; cursor: pointer; }
+    .btn-quick:hover { border-color: var(--gold); color: var(--text-primary); }
+
+    /* RENEW MODAL DURATION GRID */
+    .renew-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; grid-column: span 2; margin-bottom: 10px; }
+    .renew-plan-card { background: var(--bg-main); border: 1px solid var(--border); border-radius: 8px; padding: 12px; cursor: pointer; transition: all 0.15s; display: flex; justify-content: space-between; align-items: center; }
+    .renew-plan-card:hover { border-color: var(--gold); background: var(--bg-card-hover); }
+    .renew-plan-name { font-weight: 700; font-size: 13px; color: var(--text-primary); }
+    .renew-plan-price { font-weight: 800; font-size: 14px; color: var(--gold); }
+
+    /* TOAST */
+    #toast { position: fixed; bottom: 25px; right: 25px; background: var(--gold); color: #000; padding: 12px 20px; border-radius: 8px; font-weight: 800; font-size: 13px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); transform: translateY(100px); opacity: 0; transition: all 0.3s; z-index: 2000; }
+    #toast.show { transform: translateY(0); opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR (GYM-ONE INSPIRED) -->
+  <aside>
+    <div class="brand-box">
+      <div class="brand-logo-wrap">
+        <img src="/static/logo_full.png" alt="Logo Gym Manager" class="brand-logo-full" onerror="this.src='/static/Logo%20Enjoy.jpeg'">
+      </div>
+      <div class="brand-text-block">
+        <div class="brand-title">ENJOY FIT DESK</div>
+        <div class="brand-sub">Platform v2.2.2 · Example City</div>
+      </div>
+    </div>
+
+    <nav>
+      <button class="nav-btn active" id="nav-dashboard" onclick="switchView('dashboard')">
+        <span class="icon">📊</span> Dashboard
+      </button>
+      <button class="nav-btn" id="nav-members" onclick="switchView('members')">
+        <span class="icon">👥</span> Registro Soci
+      </button>
+      <button class="nav-btn" id="nav-checkin" onclick="switchView('checkin')">
+        <span class="icon">⚡</span> Check-In Rapido
+      </button>
+      <button class="nav-btn" id="nav-salapesi" onclick="filterByMacro('SALA PESI')">
+        <span class="icon">🏋️</span> Sala Pesi (Open)
+      </button>
+      <button class="nav-btn" id="nav-corsi" onclick="filterByMacro('CORSI')">
+        <span class="icon">🧘</span> Corsi
+      </button>
+      <button class="nav-btn" id="nav-analytics" onclick="switchView('analytics')">
+        <span class="icon">📈</span> Statistiche & Trend
+      </button>
+      <button class="nav-btn" id="nav-settings" onclick="switchView('settings')">
+        <span class="icon">⚙️</span> Impostazioni & Listini
+      </button>
+      <button class="nav-btn" id="nav-audit" onclick="switchView('audit')">
+        <span class="icon">📜</span> Audit Log
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-credits">
+        <div style="font-size: 10px; color: var(--text-secondary); text-transform: uppercase; font-weight: 700;">Ideato e Realizzato da</div>
+        <div style="font-size: 13px; font-weight: 800; color: var(--text-primary); margin-top: 1px;">Calogero Pitrone</div>
+        <div style="font-size: 10px; color: var(--gold); margin-top: 2px;">Gym Manager</div>
+      </div>
+      <button class="btn-info-release" onclick="openReleaseModal()">ℹ️ Info & Release (v2.2.2)</button>
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <main>
+    <header>
+      <div class="header-left">
+        <div class="live-clock" id="clockDisplay">--:--:--</div>
+        <div class="status-pill" id="systemPill">
+          <span>●</span> <span id="ramText">RAM: 26.5 MB</span> &nbsp;|&nbsp; <span>Excel Sincronizzato</span>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <!-- SELETTORE TEMA VISIVO RAPIDO (OPZIONE C) -->
+        <div class="theme-switcher-box" title="Seleziona Tema Visivo">
+          <button class="theme-btn" id="theme-btn-dark" onclick="setAppTheme('dark')" title="Dark Gold Originale (Nero profondo)">🌙 Scuro</button>
+          <button class="theme-btn active" id="theme-btn-slate" onclick="setAppTheme('slate')" title="Grigio Ardesia / Titanio (Morbido e riposante)">🩶 Ardesia</button>
+          <button class="theme-btn" id="theme-btn-light" onclick="setAppTheme('light')" title="Reception Giorno (Chiaro & Luminoso)">☀️ Chiaro</button>
+        </div>
+
+        <div class="op-badge">
+          <span>Operatore:</span>
+          <span class="op-name" id="currentOperatorText">Segreteria 01</span>
+          <button class="btn-switch-op" onclick="openOperatorModal()">Cambia</button>
+        </div>
+
+        <div class="window-controls">
+          <button class="win-btn" title="Riduci a icona (Minimizza)" onclick="minimizeApp()">🗕</button>
+          <button class="win-btn" title="Schermo Intero (F11)" onclick="toggleFullscreen()">⛶</button>
+          <button class="win-btn close" title="Chiudi" onclick="closeApp()">✕</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="view-container">
+
+      <!-- 1. VIEW DASHBOARD -->
+      <div class="view-section active" id="view-dashboard">
+        <div>
+          <h2 style="font-size: 20px; font-weight: 800; color: var(--gold); margin-bottom: 4px;">PANORAMICA GESTIONALE</h2>
+          <p style="font-size: 12px; color: var(--text-secondary);">Clicca su una card per filtrare immediatamente i soci</p>
+        </div>
+
+        <div class="kpi-grid" id="kpiContainer">
+          <!-- Popolato dinamicamente da JS -->
+        </div>
+
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-top: 10px;">
+          <div class="table-card" style="padding: 20px;">
+            <h3 style="font-size: 14px; font-weight: 800; color: var(--gold); margin-bottom: 12px;">ATTIVITÀ E PROTOCOLLI IN SCADENZA</h3>
+            <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 16px;">
+              Il sistema monitora costantemente le date di scadenza di abbonamenti palestra, tesseramenti AICS e certificati medici sportivi.
+            </p>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+              <button class="btn-gold" onclick="setQuickFilter('Scaduti')">🔴 Mostra Abbonamenti Scaduti</button>
+              <button class="btn-subtle" onclick="setQuickFilter('Certificati')">⚠️ Mostra Certificati da Rinnovare</button>
+              <button class="btn-subtle" onclick="setQuickFilter('Da Pagare')">💰 Mostra Insoluti / Da Pagare</button>
+              <button class="btn-subtle" onclick="switchView('settings')">⚙️ Gestione Listini & Corsi</button>
+            </div>
+          </div>
+
+          <div class="table-card" style="padding: 20px;">
+            <h3 style="font-size: 14px; font-weight: 800; color: var(--gold); margin-bottom: 12px;">STATO DEL REGISTRO</h3>
+            <div style="display: flex; flex-direction: column; gap: 10px; font-size: 12px;">
+              <div>📁 <b>File Excel:</b> REGISTRO SOCI.xlsx</div>
+              <div>⚡ <b>Motore:</b> Enjoy Fit Desk Cache v2.2.2 (Calos Hub OTA & Kill-Switch)</div>
+              <div>🛡️ <b>Backup:</b> Automatico prima di ogni scrittura</div>
+              <button class="btn-subtle" style="margin-top: 8px;" onclick="forceReloadExcel()">🔄 Ricarica Completa da Excel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. VIEW REGISTRO SOCI -->
+      <div class="view-section" id="view-members">
+        <div class="toolbar-box">
+          <div class="search-input-box">
+            <span>🔍</span>
+            <input type="text" id="memberSearchInput" placeholder="Cerca socio per Cognome, Nome, Telefono, Attività, Note..." oninput="onSearchInput()">
+          </div>
+
+          <div class="toolbar-actions">
+            <button class="btn-subtle" onclick="exportCurrentFilteredList()"><span class="icon">📤</span> Esporta Elenco</button>
+            <button class="btn-subtle" onclick="forceReloadExcel()">🔄 Ricarica Excel</button>
+            <button class="btn-gold" onclick="openMemberModal(null)">➕ NUOVO SOCIO</button>
+          </div>
+        </div>
+
+        <div class="chips-row">
+          <button class="chip active" data-filter="Tutti" onclick="setQuickFilter('Tutti')">👥 Tutti</button>
+          <button class="chip" data-filter="Sala Pesi" onclick="setQuickFilter('Sala Pesi')">🏋️ Sala Pesi</button>
+          <button class="chip" data-filter="Corsi" onclick="setQuickFilter('Corsi')">🧘 Corsi</button>
+          <button class="chip" data-filter="Scaduti" onclick="setQuickFilter('Scaduti')">🔴 Scaduti</button>
+          <button class="chip" data-filter="In Scadenza" onclick="setQuickFilter('In Scadenza')">🟡 In Scadenza (7 gg)</button>
+          <button class="chip" data-filter="Certificati" onclick="setQuickFilter('Certificati')">⚠️ Certificati Medici</button>
+          <button class="chip" data-filter="AICS" onclick="setQuickFilter('AICS')">🔵 AICS</button>
+          <button class="chip" data-filter="Da Pagare" onclick="setQuickFilter('Da Pagare')">💰 Da Pagare</button>
+          <button class="chip" data-filter="Flag P" onclick="setQuickFilter('Flag P')">⭐ Flag P</button>
+        </div>
+
+        <div class="table-card">
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 17%;">👤 SOCIO</th>
+                  <th style="width: 7%;">💶 QUOTA</th>
+                  <th style="width: 10%;">🏋️ ATTIVITÀ</th>
+                  <th style="width: 15%;">📅 ABBONAMENTO</th>
+                  <th style="width: 13%;">🩺 CERT. MEDICO</th>
+                  <th style="width: 10%;">🪪 TESSERA AICS</th>
+                  <th style="width: 8%;">👕 T-SHIRT</th>
+                  <th style="width: 9%;">📞 TELEFONO</th>
+                  <th style="width: 11%;">📝 NOTE</th>
+                  <th style="width: 10%; text-align: right;">⚡ AZIONI</th>
+                </tr>
+              </thead>
+              <tbody id="memberTableBody">
+                <!-- Popolato ad altissima velocità -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pag-bar">
+            <div id="pagInfoText">Caricamento in corso...</div>
+            <div class="pag-controls">
+              <button class="pag-btn" id="btnPrevPage" onclick="prevPage()">◀ Precedente</button>
+              <button class="pag-btn" id="btnNextPage" onclick="nextPage()">Successiva ▶</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. VIEW CHECK-IN RAPIDO -->
+      <div class="view-section" id="view-checkin">
+        <div class="checkin-card">
+          <div style="text-align: center;">
+            <h2 style="font-size: 20px; font-weight: 800; color: var(--gold); margin-bottom: 4px;">CHECK-IN RAPIDO RECEPTION</h2>
+            <p style="font-size: 13px; color: var(--text-secondary);">Digita il Cognome, Nome o Telefono del socio per verificare l'accesso</p>
+          </div>
+
+          <div class="checkin-input-box">
+            <span style="font-size: 20px;">🔍</span>
+            <input type="text" id="checkinInput" placeholder="Digita nome socio (es. Piscopo, Capitano, Macaluso)..." oninput="onCheckinInput()" autofocus>
+          </div>
+
+          <div id="checkinResultCard" style="display: none; flex-direction: column; gap: 16px;">
+            <div id="checkinBanner" class="pass-banner ALLOWED">INGRESSO AUTORIZZATO</div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; background: var(--bg-main); border: 1px solid var(--border); border-radius: 10px; padding: 20px; font-size: 13px;">
+              <div>👤 <b>Nominativo:</b> <span id="ckNome" style="color: #fff; font-weight: bold;">-</span></div>
+              <div>🏋️ <b>Attività:</b> <span id="ckAttivita" style="color: var(--gold);">-</span></div>
+              <div>📅 <b>Abbonamento:</b> <span id="ckAbb">-</span></div>
+              <div>🩺 <b>Certificato Medico:</b> <span id="ckCert">-</span></div>
+              <div>🪪 <b>Tessera AICS:</b> <span id="ckAics">-</span></div>
+              <div>📝 <b>Note:</b> <span id="ckNote">-</span></div>
+            </div>
+
+            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+              <button class="btn-subtle" id="ckBtnCarnet" style="display: none;" onclick="checkinDeductCarnet()">🎟️ Scala 1 Ingresso Carnet</button>
+              <button class="btn-gold" id="ckBtnRenew" onclick="checkinOpenRenew()">⚡ Rinnova Abbonamento</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. VIEW STATISTICHE & TREND (BI GYM) -->
+      <div class="view-section" id="view-analytics">
+        <div>
+          <h2 style="font-size: 20px; font-weight: 800; color: var(--gold); margin-bottom: 4px;">BUSINESS INTELLIGENCE & ANALISI SOCI</h2>
+          <p style="font-size: 12px; color: var(--text-secondary);">Metriche di retention, suddivisione corsi e trend della palestra Gym Manager</p>
+        </div>
+
+        <div class="stats-kpi-grid">
+          <div class="stats-card">
+            <div class="title">👥 Totale Iscritti Censiti</div>
+            <div class="val" id="stTotal">541</div>
+            <div class="sub">Nel registro ufficiale</div>
+          </div>
+          <div class="stats-card">
+            <div class="title">🟢 Soci Attivi in Regola</div>
+            <div class="val" id="stActive" style="color: var(--success);">-</div>
+            <div class="sub">Con abbonamento o carnet valido</div>
+          </div>
+          <div class="stats-card">
+            <div class="title">🔄 Tasso di Retention</div>
+            <div class="val" id="stRetention" style="color: var(--info);">- %</div>
+            <div class="sub">Percentuale iscritti attivi su totale</div>
+          </div>
+          <div class="stats-card">
+            <div class="title">💰 Insoluti da Saldare</div>
+            <div class="val" id="stUnpaid" style="color: var(--danger);">-</div>
+            <div class="sub" id="stUnpaidEuro">Totale quote in sospeso</div>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+          <div class="table-card" style="padding: 20px;">
+            <h3 style="font-size: 14px; font-weight: 800; color: var(--gold); margin-bottom: 14px;">🏋️ RIPARTIZIONE MACRO AREE</h3>
+            <div style="display: flex; flex-direction: column; gap: 14px;">
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 12px;">
+                  <span><b>SALA PESI (OPEN)</b></span>
+                  <span id="stPesiCount">486 soci (89.8%)</span>
+                </div>
+                <div class="progress-bar-bg">
+                  <div class="progress-bar-fill" id="stPesiBar" style="width: 90%; background: #2DD4BF;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 12px;">
+                  <span><b>CORSI (Step, Posturale, Functional)</b></span>
+                  <span id="stCorsiCount">55 soci (10.2%)</span>
+                </div>
+                <div class="progress-bar-bg">
+                  <div class="progress-bar-fill" id="stCorsiBar" style="width: 10%; background: var(--purple);"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-card" style="padding: 20px;">
+            <h3 style="font-size: 14px; font-weight: 800; color: var(--gold); margin-bottom: 14px;">🩺 STATO CERTIFICATI MEDICI</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 12px;">
+              <div style="background: var(--bg-main); padding: 10px; border-radius: 6px; border-left: 3px solid var(--success);">
+                <div style="color: var(--text-secondary);">Certificati Validi</div>
+                <div style="font-size: 18px; font-weight: bold; color: var(--success);" id="stMedValid">-</div>
+              </div>
+              <div style="background: var(--bg-main); padding: 10px; border-radius: 6px; border-left: 3px solid var(--warning);">
+                <div style="color: var(--text-secondary);">In Scadenza (15 gg)</div>
+                <div style="font-size: 18px; font-weight: bold; color: var(--warning);" id="stMedExpiring">-</div>
+              </div>
+              <div style="background: var(--bg-main); padding: 10px; border-radius: 6px; border-left: 3px solid var(--danger);">
+                <div style="color: var(--text-secondary);">Certificati Scaduti</div>
+                <div style="font-size: 18px; font-weight: bold; color: var(--danger);" id="stMedExpired">-</div>
+              </div>
+              <div style="background: var(--bg-main); padding: 10px; border-radius: 6px; border-left: 3px solid var(--text-muted);">
+                <div style="color: var(--text-secondary);">Mancanti / In Attesa</div>
+                <div style="font-size: 18px; font-weight: bold; color: var(--text-muted);" id="stMedMissing">-</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. VIEW IMPOSTAZIONI & LISTINI -->
+      <div class="view-section" id="view-settings">
+        <div>
+          <h2 style="font-size: 20px; font-weight: 800; color: var(--gold); margin-bottom: 4px;">IMPOSTAZIONI E CONFIGURAZIONE</h2>
+          <p style="font-size: 12px; color: var(--text-secondary);">Gestisci listini prezzi, discipline, istruttori e chiusure straordinarie</p>
+        </div>
+
+        <div class="settings-nav">
+          <button class="tab-btn active" onclick="switchSettingsTab('pricing')">📋 Listini Prezzi & Durate</button>
+          <button class="tab-btn" onclick="switchSettingsTab('activities')">🏋️ Corsi & Istruttori</button>
+          <button class="tab-btn" onclick="switchSettingsTab('season')">📅 Stagione & Scadenze</button>
+          <button class="tab-btn" onclick="switchSettingsTab('holidays')">🏖️ Proroga Ferie di Massa</button>
+          <button class="tab-btn" onclick="switchSettingsTab('theme')">🎨 Tema & Grafica</button>
+        </div>
+
+        <!-- TAB LISTINI -->
+        <div class="tab-pane active" id="tab-pricing">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div class="table-card" style="padding: 18px;">
+              <h3 style="font-size: 14px; font-weight: 800; color: var(--gold); margin-bottom: 12px;">🏋️ LISTINO SALA PESI (OPEN)</h3>
+              <div id="pricingSalaPesiContainer" style="display: flex; flex-direction: column; gap: 8px;">
+                <!-- Popolato da JS -->
+              </div>
+            </div>
+
+            <div class="table-card" style="padding: 18px;">
+              <h3 style="font-size: 14px; font-weight: 800; color: var(--purple); margin-bottom: 12px;">🧘 LISTINO CORSI</h3>
+              <div id="pricingCorsiContainer" style="display: flex; flex-direction: column; gap: 8px;">
+                <!-- Popolato da JS -->
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end;">
+            <button class="btn-gold" onclick="savePricingFromUI()">💾 Salva Modifiche Listini</button>
+          </div>
+        </div>
+
+        <!-- TAB CORSI & ISTRUTTORI -->
+        <div class="tab-pane" id="tab-activities">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div class="table-card" style="padding: 18px;">
+              <h3 style="font-size: 14px; font-weight: 800; color: var(--gold); margin-bottom: 12px;">DISCIPLINE & CORSI ATTIVI</h3>
+              <div id="activitiesListContainer" style="display: flex; flex-direction: column; gap: 8px;">
+                <!-- Popolato da JS -->
+              </div>
+              <div style="margin-top: 14px; display: flex; gap: 8px;">
+                <input type="text" id="newActName" class="form-control" placeholder="Nuovo corso (es. PILATES)" style="flex:1;">
+                <button class="btn-gold" onclick="addNewActivity()">➕ Aggiungi</button>
+              </div>
+            </div>
+
+            <div class="table-card" style="padding: 18px;">
+              <h3 style="font-size: 14px; font-weight: 800; color: var(--gold); margin-bottom: 12px;">ISTRUTTORI DI SALA / TRAINER</h3>
+              <div id="instructorsListContainer" style="display: flex; flex-direction: column; gap: 8px;">
+                <!-- Popolato da JS -->
+              </div>
+              <div style="margin-top: 14px; display: flex; gap: 8px;">
+                <input type="text" id="newInstName" class="form-control" placeholder="Nome Istruttore" style="flex:1;">
+                <button class="btn-gold" onclick="addNewInstructor()">➕ Aggiungi</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end;">
+            <button class="btn-gold" onclick="saveActivitiesFromUI()">💾 Salva Corsi & Istruttori</button>
+          </div>
+        </div>
+
+        <!-- TAB STAGIONE & SCADENZE -->
+        <div class="tab-pane" id="tab-season">
+          <div class="table-card" style="padding: 24px; max-width: 850px;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px;">
+              <div>
+                <h3 style="font-size: 15px; font-weight: 800; color: var(--gold); margin-bottom: 4px;">📅 CONFIGURAZIONE ANNO DI RIFERIMENTO & STAGIONALITÀ</h3>
+                <p style="font-size: 12px; color: var(--text-secondary);">Definisci se il calendario della palestra segue la Stagione Sportiva A.S.D. o l'Anno Solare civile.</p>
+              </div>
+              <span class="badge gold" id="seasonCurrentBadge" style="font-size: 12px; padding: 4px 10px;">Settembre - Agosto</span>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+              <div class="form-group">
+                <label>Modalità Anno</label>
+                <select id="cfgSeasonMode" class="form-control" onchange="onSeasonModeChange()">
+                  <option value="SEPTEMBER_AUGUST">Stagione Sportiva A.S.D. (Settembre - Agosto)</option>
+                  <option value="JANUARY_DECEMBER">Anno Solare Civile (Gennaio - Dicembre)</option>
+                  <option value="ROLLING_365">Anno Mobile (365 Giorni Liberi)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Stagione Attiva</label>
+                <input type="text" id="cfgCurrentSeason" class="form-control" value="2026/2027">
+              </div>
+
+              <div class="form-group">
+                <label>Data Scadenza Fine Stagione</label>
+                <input type="text" id="cfgSeasonExpiryDate" class="form-control" value="31/08/2027" placeholder="GG/MM/AAAA">
+              </div>
+
+              <div class="form-group">
+                <label>Abbonamento Annuale nel Rinnovo</label>
+                <select id="cfgAnnualPlanType" class="form-control">
+                  <option value="END_OF_SEASON">Fine Stagione (es. fino al 31 Agosto)</option>
+                  <option value="ROLLING_12M">12 Mesi Completi (365 Giorni)</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="background: var(--bg-main); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 20px;">
+              <h4 style="font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 10px;">⚡ Automatismi Scadenze</h4>
+              <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 13px; color: var(--text-secondary); margin-bottom: 8px;">
+                <input type="checkbox" id="cfgAutoAics" checked style="width: 18px; height: 18px;">
+                <span>Imposta automaticamente la <b>scadenza a fine stagione (31 Agosto)</b> per Tesseramento AICS e Quota Iscrizione Annuale</span>
+              </label>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; gap: 10px;">
+              <button class="btn-gold" onclick="saveSeasonSettingsFromUI()">💾 Salva Impostazioni Stagione</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB CHIUSURA FERIE DI MASSA -->
+        <div class="tab-pane" id="tab-holidays">
+          <div class="table-card" style="padding: 24px; max-width: 800px;">
+            <h3 style="font-size: 15px; font-weight: 800; color: var(--gold); margin-bottom: 8px;">🏖️ ASSISTENTE CHIUSURA STRAORDINARIA & PROROGA FERIE</h3>
+            <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 18px; line-height: 1.4;">
+              Quando la palestra chiude per ferie (es. ad Agosto o a Natale), questo strumento permette di estendere in automatico la scadenza di tutti i soci attivi con creazione preventiva di una copia di backup di sicurezza.
+            </p>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px;">
+              <div class="form-group">
+                <label>Giorni di Proroga</label>
+                <select id="holDays" class="form-control">
+                  <option value="7">+1 Settimana (7 giorni)</option>
+                  <option value="14" selected>+2 Settimane (14 giorni)</option>
+                  <option value="15">+15 Giorni (Mezzo Mese)</option>
+                  <option value="21">+3 Settimane (21 giorni)</option>
+                  <option value="30">+1 Mese (30 giorni)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Motivo Chiusura (Tag di Controllo)</label>
+                <input type="text" id="holReason" class="form-control" value="Ferie Agosto">
+              </div>
+
+              <div class="form-group full">
+                <label>Destinatari della Proroga</label>
+                <select id="holMacro" class="form-control">
+                  <option value="ALL">Tutti i Soci Attivi (Sala Pesi + Corsi)</option>
+                  <option value="SALA PESI">Solo Soci Sala Pesi</option>
+                  <option value="CORSI">Solo Soci Corsi</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="holPreviewBox" style="display: none; background: var(--bg-main); border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 18px; font-size: 13px;">
+              <!-- Anteprima calcolata -->
+            </div>
+
+            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+              <button class="btn-subtle" onclick="calculateHolidayPreview()">🔍 Calcola Anteprima</button>
+              <button class="btn-gold" id="btnApplyHoliday" onclick="applyHolidayExtension()">🚀 Applica Proroga di Massa</button>
+              <button class="btn-subtle" style="border-color: var(--danger); color: var(--danger);" onclick="rollbackHolidayExtension()">↩️ Annulla Ultima Proroga</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB TEMA & GRAFICA (OPZIONE C) -->
+        <div class="tab-pane" id="tab-theme">
+          <div class="table-card" style="padding: 24px;">
+            <h3 style="font-size: 15px; font-weight: 800; color: var(--gold); margin-bottom: 8px;">🎨 SELEZIONE TEMA VISIVO PREDEFINITO</h3>
+            <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 20px; line-height: 1.5;">
+              Scegli lo schema colore preferito per l'interfaccia. Puoi anche cambiarlo istantaneamente in qualunque momento tramite i pulsanti nella barra in alto.
+            </p>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+              <!-- CARD SCURO -->
+              <div class="theme-card-preview" id="card-theme-dark" onclick="setAppTheme('dark')" style="background: var(--bg-card); border: 2px solid var(--border); border-radius: 10px; padding: 18px; cursor: pointer; transition: all 0.2s;">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+                  <span style="font-size: 14px; font-weight: 800; color: var(--gold);">🌙 Dark Gold (Scuro)</span>
+                  <span class="theme-check-icon" id="check-dark" style="font-size: 16px; color: var(--gold);">○</span>
+                </div>
+                <div style="height: 60px; background: #0c0e12; border-radius: 6px; border: 1px solid #262b3a; padding: 8px; display: flex; flex-direction: column; gap: 5px;">
+                  <div style="height: 12px; width: 60%; background: #D4AF37; border-radius: 3px;"></div>
+                  <div style="height: 10px; width: 85%; background: #202430; border-radius: 3px;"></div>
+                  <div style="height: 10px; width: 40%; background: #202430; border-radius: 3px;"></div>
+                </div>
+                <div style="font-size: 11px; color: var(--text-secondary); margin-top: 10px; line-height: 1.4;">
+                  Tema originale con sfondo nero profondo e accenti dorati ad alto contrasto.
+                </div>
+              </div>
+
+              <!-- CARD ARDESIA -->
+              <div class="theme-card-preview" id="card-theme-slate" onclick="setAppTheme('slate')" style="background: var(--bg-card); border: 2px solid var(--border); border-radius: 10px; padding: 18px; cursor: pointer; transition: all 0.2s;">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+                  <span style="font-size: 14px; font-weight: 800; color: var(--gold);">🩶 Grigio Ardesia (Morbido)</span>
+                  <span class="theme-check-icon" id="check-slate" style="font-size: 16px; color: var(--gold);">●</span>
+                </div>
+                <div style="height: 60px; background: #1c202a; border-radius: 6px; border: 1px solid #3c455d; padding: 8px; display: flex; flex-direction: column; gap: 5px;">
+                  <div style="height: 12px; width: 60%; background: #e5b93b; border-radius: 3px;"></div>
+                  <div style="height: 10px; width: 85%; background: #333b50; border-radius: 3px;"></div>
+                  <div style="height: 10px; width: 40%; background: #333b50; border-radius: 3px;"></div>
+                </div>
+                <div style="font-size: 11px; color: var(--text-secondary); margin-top: 10px; line-height: 1.4;">
+                  Tonalità titanio e ardesia: riduce l'effetto scuro, non affatica la vista ed è molto elegante.
+                </div>
+              </div>
+
+              <!-- CARD CHIARO -->
+              <div class="theme-card-preview" id="card-theme-light" onclick="setAppTheme('light')" style="background: var(--bg-card); border: 2px solid var(--border); border-radius: 10px; padding: 18px; cursor: pointer; transition: all 0.2s;">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+                  <span style="font-size: 14px; font-weight: 800; color: var(--gold);">☀️ Reception Giorno (Chiaro)</span>
+                  <span class="theme-check-icon" id="check-light" style="font-size: 16px; color: var(--gold);">○</span>
+                </div>
+                <div style="height: 60px; background: #f1f5f9; border-radius: 6px; border: 1px solid #cbd5e1; padding: 8px; display: flex; flex-direction: column; gap: 5px;">
+                  <div style="height: 12px; width: 60%; background: #b48608; border-radius: 3px;"></div>
+                  <div style="height: 10px; width: 85%; background: #ffffff; border-radius: 3px;"></div>
+                  <div style="height: 10px; width: 40%; background: #ffffff; border-radius: 3px;"></div>
+                </div>
+                <div style="font-size: 11px; color: var(--text-secondary); margin-top: 10px; line-height: 1.4;">
+                  Sfondo bianco perla luminoso: perfetto per reception con forte luce solare diretta.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. VIEW AUDIT LOG -->
+      <div class="view-section" id="view-audit">
+        <div>
+          <h2 style="font-size: 20px; font-weight: 800; color: var(--gold); margin-bottom: 4px;">REGISTRO OPERAZIONI & AUDIT LOG</h2>
+          <p style="font-size: 12px; color: var(--text-secondary);">Tracciamento cronologico e immutabile di tutte le modifiche effettuate</p>
+        </div>
+
+        <div class="table-card">
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 180px;">DATA E ORA</th>
+                  <th style="width: 140px;">OPERATORE</th>
+                  <th style="width: 180px;">AZIONE</th>
+                  <th>DETTAGLI MODIFICA</th>
+                </tr>
+              </thead>
+              <tbody id="auditTableBody">
+                <!-- Popolato da JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- MODALE RINNOVO RAPIDO INTELLIGENTE -->
+  <div class="modal-overlay" id="renewModal">
+    <div class="modal-card" style="width: 540px;">
+      <div class="modal-header">
+        <div class="modal-title" id="renewModalTitle">⚡ RINNOVO ABBONAMENTO</div>
+        <button class="win-btn" onclick="closeRenewModal()">✕</button>
+      </div>
+      <div class="modal-body" style="grid-template-columns: 1fr;">
+        <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 4px;">
+          Scadenza attuale: <b id="renewCurrentExp" style="color: #fff;">-</b>
+        </div>
+
+        <div style="font-size: 11px; font-weight: 700; color: var(--gold); text-transform: uppercase;">Scegli Durata dal Listino:</div>
+        <div class="renew-grid" id="renewPlansGrid">
+          <!-- Popolato dinamicamente da JS dal listino prezzi -->
+        </div>
+
+        <div style="border-top: 1px solid var(--border); padding-top: 12px; margin-top: 6px;">
+          <div style="font-size: 11px; font-weight: 700; color: var(--gold); text-transform: uppercase; margin-bottom: 8px;">Oppure Data Personalizzata (Recuperi / Accordi):</div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div class="form-group">
+              <label>Nuova Data Scadenza</label>
+              <input type="text" id="renewCustomDate" class="form-control" placeholder="GG/MM/AAAA">
+            </div>
+            <div class="form-group">
+              <label>Quota Euro (€)</label>
+              <input type="number" id="renewCustomPrice" class="form-control" placeholder="es. 40">
+            </div>
+            <div class="form-group full">
+              <label>Motivo Recupero / Note</label>
+              <input type="text" id="renewCustomReason" class="form-control" placeholder="es. Recupero 15gg ferie/malattia">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-subtle" onclick="closeRenewModal()">Annulla</button>
+        <button class="btn-gold" onclick="submitCustomRenew()">💾 Conferma Rinnovo Personalizzato</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE INFO & RELEASE (CALOGERO PITRONE) -->
+  <div class="modal-overlay" id="releaseModal">
+    <div class="modal-card" style="width: 580px;">
+      <div class="modal-header">
+        <div class="modal-title">INFORMAZIONI SOFTWARE & RELEASE</div>
+        <button class="win-btn" onclick="closeReleaseModal()">✕</button>
+      </div>
+      <div class="modal-body" style="grid-template-columns: 1fr; text-align: center; gap: 14px;">
+        <img src="/static/logo_full.png" alt="Gym Manager" style="width: 220px; margin: 0 auto; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.8));">
+        <div>
+          <div style="font-size: 18px; font-weight: 800; color: var(--gold);">ENJOY FIT DESK</div>
+          <div style="font-size: 12px; color: var(--text-secondary); font-weight: 700;">GESTIONALE UFFICIALE · GYM Gym Manager</div>
+        </div>
+
+        <div style="background: var(--bg-main); border: 1px solid var(--border); border-radius: 8px; padding: 14px; text-align: left; font-size: 12px; line-height: 1.6;">
+          <div>👤 <b>Ideato e Realizzato da:</b> <span style="color: #fff; font-weight: bold;">Calogero Pitrone</span></div>
+          <div>🏢 <b>Committente:</b> Gym Manager — Example City</div>
+          <div>⚡ <b>Tecnologia:</b> Web-Desktop Standalone Architecture · Powered by Google DeepMind Antigravity</div>
+          <div>💾 <b>Sincronizzazione:</b> REGISTRO SOCI.xlsx in tempo reale con backup automatico</div>
+        </div>
+
+        <div style="text-align: left; font-size: 12px;">
+          <b style="color: var(--gold);">CRONOLOGIA VERSIONI:</b>
+          <div style="margin-top: 6px; display: flex; flex-direction: column; gap: 6px; font-size: 11px; color: var(--text-secondary);">
+            <div><b>v2.2.2 (16/11/2026):</b> Allineamento e sincronizzazione bidirezionale T-Shirt tra Excel e interfaccia, perfezionamento export elenchi Excel/CSV con formattazione corretta, selettore temi colore (Warm Slate, Dark Obsidian, Pure Light) con salvataggio preferenze.</div>
+            <div><b>v2.2.1 (06/11/2026):</b> Perfezionamento Stagione Sportiva ASD (Settembre - Agosto), Scheda Amministrazione Scadenze, Nuovi Pulsanti Rapidi 31/08 e Rilascio OTA Ufficiale su Calos Software Hub.</div>
+            <div><b>v2.2.0 (06/11/2026):</b> Licenza Ufficiale (LIC-ENJOY-FITNESS) e Kill-Switch Remoto via Calos Software Hub; Auto-aggiornamento OTA crittografico con Gatekeeper pagamenti; Protezione assoluta database soci.</div>
+            <div><b>v2.1.0 (05/11/2026):</b> Restyle a tutta larghezza, Rinnovo con Listino & Recuperi, Carnet scalari, Proroga Ferie di Massa, Modulo Statistiche BI, Gestione Corsi & Istruttori, Esportazione elenchi.</div>
+            <div><b>v2.0.2:</b> Logo Ufficiale HD & Icona Multi-Risoluzione ad alta fedeltà.</div>
+            <div><b>v2.0.0:</b> Architettura Standalone GYM-One (Zero Apache/PHP/MySQL, 26MB RAM, 60fps).</div>
+            <div><b>v1.0.0:</b> Rilascio iniziale e digitalizzazione integrale foglio Excel.</div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-gold" onclick="closeReleaseModal()">Chiudi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE NUOVO / MODIFICA SOCIO -->
+  <div class="modal-overlay" id="memberModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle">SCHEDA ANAGRAFICA SOCIO</div>
+        <button class="win-btn" onclick="closeMemberModal()">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <input type="hidden" id="fId">
+
+        <div class="form-group full">
+          <label>Cognome e Nome (Obbligatorio)</label>
+          <input type="text" id="fNome" class="form-control" placeholder="ES. ROSSI MARIO" style="font-weight: 700; text-transform: uppercase;">
+        </div>
+
+        <div class="form-group">
+          <label>Numero di Telefono</label>
+          <input type="text" id="fTel" class="form-control" placeholder="ES. 320/1234567">
+        </div>
+
+        <div class="form-group">
+          <label>Quota Abbonamento (€)</label>
+          <input type="text" id="fEuro" class="form-control" placeholder="ES. 40 o 70">
+        </div>
+
+        <div class="form-group">
+          <label>Attività / Corso</label>
+          <select id="fAttivita" class="form-control">
+            <option value="">SALA PESI (OPEN)</option>
+            <option value="POSTURALE">POSTURALE</option>
+            <option value="WORKOUT FEMMINILE">WORKOUT FEMMINILE</option>
+            <option value="FUNCTIONAL TRAINING">FUNCTIONAL TRAINING</option>
+            <option value="STEP">STEP</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="justify-content: flex-end;">
+          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--gold);">
+            <input type="checkbox" id="fFlagP" style="width: 18px; height: 18px;">
+            <b>Spunta Flag 'P' (Riservato / Turno speciale)</b>
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label>Scadenza Abbonamento (GG/MM/AAAA o Carnet)</label>
+          <input type="text" id="fScadAbb" class="form-control" placeholder="GG/MM/AAAA">
+          <div class="quick-btn-row">
+            <button type="button" class="btn-quick" onclick="addMonthsToAbb(1)">+1 Mese</button>
+            <button type="button" class="btn-quick" onclick="addMonthsToAbb(3)">+3 Mesi</button>
+            <button type="button" class="btn-quick" onclick="addMonthsToAbb(12)">+1 Anno</button>
+            <button type="button" class="btn-quick" style="border-color: var(--gold); color: var(--gold);" onclick="setSeasonAbb()">Fine Stagione (31/08)</button>
+            <button type="button" class="btn-quick" onclick="document.getElementById('fScadAbb').value='12 INGRESSI'">12 Ingressi</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Scadenza Certificato Medico</label>
+          <input type="text" id="fScadCert" class="form-control" placeholder="GG/MM/AAAA">
+          <div class="quick-btn-row">
+            <button type="button" class="btn-quick" onclick="setOneYearDate('fScadCert')">+1 Anno</button>
+            <button type="button" class="btn-quick" onclick="document.getElementById('fScadCert').value='***'">In Attesa (***)</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Scadenza Tesseramento AICS</label>
+          <input type="text" id="fScadAics" class="form-control" placeholder="GG/MM/AAAA">
+          <div class="quick-btn-row">
+            <button type="button" class="btn-quick" onclick="setOneYearDate('fScadAics')">+1 Anno</button>
+            <button type="button" class="btn-quick" style="border-color: var(--gold); color: var(--gold);" onclick="setSeasonAics()">Fine Stagione (31/08)</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>T-Shirt Enjoy</label>
+          <input type="text" id="fTshirt" class="form-control" placeholder="SI GG/MM/AAAA">
+          <div class="quick-btn-row">
+            <button type="button" class="btn-quick" onclick="setTodayTshirt()">Oggi</button>
+          </div>
+        </div>
+
+        <div class="form-group full">
+          <label>Note & Accordi</label>
+          <input type="text" id="fNote" class="form-control" placeholder="Note contabili...">
+          <div class="quick-btn-row">
+            <button type="button" class="btn-quick" style="background: var(--danger-bg); color: var(--danger);" onclick="appendNote('DA PAGARE')">+ DA PAGARE</button>
+            <button type="button" class="btn-quick" style="background: var(--success-bg); color: var(--success);" onclick="removeDaPagare()">+ PAGATO</button>
+            <button type="button" class="btn-quick" onclick="appendNote('ALL FERIE AGOSTO')">+ FERIE AGOSTO</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-subtle" onclick="closeMemberModal()">Annulla</button>
+        <button class="btn-gold" onclick="submitMemberForm()">💾 Salva e Sincronizza Excel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE CAMBIO TURNO OPERATORE -->
+  <div class="modal-overlay" id="operatorModal">
+    <div class="modal-card" style="width: 450px;">
+      <div class="modal-header">
+        <div class="modal-title">CAMBIO TURNO OPERATORE</div>
+        <button class="win-btn" onclick="closeOperatorModal()">✕</button>
+      </div>
+      <div class="modal-body" style="grid-template-columns: 1fr;">
+        <button class="btn-subtle" style="padding: 12px; justify-content: flex-start;" onclick="selectOperator('Segreteria 01')">👩‍💼 Segreteria 01 (Accesso Immediato)</button>
+        <button class="btn-subtle" style="padding: 12px; justify-content: flex-start;" onclick="selectOperator('Segreteria 02')">👩‍💼 Segreteria 02 (Accesso Immediato)</button>
+        <button class="btn-subtle" style="padding: 12px; justify-content: flex-start;" onclick="selectOperator('Segreteria 03')">👩‍💼 Segreteria 03 (Accesso Immediato)</button>
+        <button class="btn-gold" style="padding: 12px; justify-content: flex-start;" onclick="promptAdminPassword()">👑 Admin (Area Riservata)</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast">Operazione completata!</div>
+
+  <script>
+    // STATO APPLICAZIONE
+    let allMembers = [];
+    let filteredMembers = [];
+    let currentOperator = "Segreteria 01";
+    let activeFilter = "Tutti";
+    let searchQuery = "";
+    let currentPage = 1;
+    const PAGE_SIZE = 20;
+    let selectedCheckinMember = null;
+    let currentRenewMember = null;
+    let gymPricing = {};
+    let gymActivities = {};
+    let gymSettings = {};
+
+    // ==========================================
+    // SISTEMA TEMI: DARK / SLATE / LIGHT (OPZIONE C)
+    // ==========================================
+    function setAppTheme(themeName, persistToServer = true) {
+      if (!['dark', 'slate', 'light'].includes(themeName)) themeName = 'slate';
+      
+      document.documentElement.setAttribute('data-theme', themeName);
+      document.body.setAttribute('data-theme', themeName);
+      localStorage.setItem('enjoy_theme', themeName);
+
+      // Aggiorna pulsanti header
+      ['dark', 'slate', 'light'].forEach(t => {
+        const btn = document.getElementById(`theme-btn-${t}`);
+        if (btn) btn.classList.toggle('active', t === themeName);
+        
+        const card = document.getElementById(`card-theme-${t}`);
+        if (card) {
+          card.style.borderColor = (t === themeName) ? 'var(--gold)' : 'var(--border)';
+          card.style.boxShadow = (t === themeName) ? '0 0 15px var(--gold-subtle)' : 'none';
+        }
+        const check = document.getElementById(`check-${t}`);
+        if (check) check.innerText = (t === themeName) ? '●' : '○';
+      });
+
+      if (persistToServer && typeof gymSettings !== 'undefined' && gymSettings) {
+        gymSettings.theme = themeName;
+        fetch("/api/settings/save", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ settings: gymSettings, operator: currentOperator || "Admin" })
+        }).catch(() => {});
+      }
+    }
+
+    // INIZIALIZZAZIONE
+    window.addEventListener("DOMContentLoaded", () => {
+      const initTheme = localStorage.getItem('enjoy_theme') || 'slate';
+      setAppTheme(initTheme, false);
+      startClock();
+      loadData();
+      setInterval(pollSystem, 10000);
+    });
+
+    // OROLOGIO
+    function startClock() {
+      const update = () => {
+        const now = new Date();
+        const days = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"];
+        const day = days[now.getDay()];
+        const d = String(now.getDate()).padStart(2, '0');
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const y = now.getFullYear();
+        const time = now.toTimeString().split(' ')[0];
+        document.getElementById("clockDisplay").innerText = `${day} ${d}/${m}/${y}  ${time}`;
+      };
+      update();
+      setInterval(update, 1000);
+    }
+
+    // CARICAMENTO DATI
+    async function loadData() {
+      try {
+        const res = await fetch("/api/data");
+        const json = await res.json();
+        if (json.success) {
+          allMembers = json.members;
+          gymPricing = json.pricing || {};
+          gymActivities = json.activities || {};
+          gymSettings = json.settings || {};
+          
+          const themeToApply = localStorage.getItem('enjoy_theme') || gymSettings.theme || 'slate';
+          setAppTheme(themeToApply, false);
+
+          renderKpis(json.kpis);
+          applyFilters();
+          renderPricingUI();
+          renderActivitiesUI();
+          renderSeasonSettingsUI();
+
+          const hash = window.location.hash.replace('#', '');
+          if (hash === 'release') openReleaseModal();
+          else if (hash) switchView(hash);
+        }
+      } catch (e) {
+        console.error("Errore caricamento dati:", e);
+      }
+    }
+
+    async function forceReloadExcel() {
+      showToast("Sincronizzazione da Excel in corso...");
+      const res = await fetch("/api/reload_excel", { method: "POST" });
+      const json = await res.json();
+      if (json.success) {
+        allMembers = json.members;
+        renderKpis(json.kpis);
+        applyFilters();
+        showToast("Dati ricaricati con successo da Excel!");
+      }
+    }
+
+    async function pollSystem() {
+      try {
+        const res = await fetch("/api/system");
+        const json = await res.json();
+        if (json.success) {
+          document.getElementById("ramText").innerText = `RAM: ${json.ram_mb} MB`;
+        }
+      } catch (e) {}
+    }
+
+    // RENDER KPI CARDS
+    function renderKpis(k) {
+      k = k || {};
+      const cards = [
+        { title: "TUTTI I SOCI", val: k.totale ?? k.total ?? (allMembers ? allMembers.length : 0), color: "var(--gold)", icon: "👥", key: "Tutti" },
+        { title: "ABB. SCADUTI", val: k.abb_scaduti ?? k.expired ?? 0, color: "var(--danger)", icon: "🔴", key: "Scaduti" },
+        { title: "IN SCADENZA (7GG)", val: k.abb_in_scadenza ?? k.expiring ?? 0, color: "var(--warning)", icon: "🟡", key: "In Scadenza" },
+        { title: "CERT. DA RINNOVARE", val: k.cert_scaduti_mancanti ?? k.cert_issues ?? 0, color: "#FB923C", icon: "⚠️", key: "Certificati" },
+        { title: "AICS IN SCADENZA", val: k.aics_in_scadenza ?? k.aics_issues ?? 0, color: "var(--info)", icon: "🔵", key: "AICS" },
+        { title: "DA PAGARE", val: k.da_pagare ?? k.unpaid ?? 0, color: "var(--danger)", icon: "💰", key: "Da Pagare" },
+        { title: "SALA PESI", val: k.sala_pesi ?? 0, color: "#2DD4BF", icon: "🏋️", key: "Sala Pesi" },
+        { title: "CORSI", val: k.corsi ?? 0, color: "var(--purple)", icon: "🧘", key: "Corsi" },
+      ];
+
+      const html = cards.map(c => `
+        <div class="kpi-card ${activeFilter === c.key ? 'active' : ''}" style="--card-color: ${c.color};" onclick="setQuickFilter('${c.key}')">
+          <div class="kpi-top">${c.icon} ${c.title}</div>
+          <div class="kpi-val">${c.val}</div>
+        </div>
+      `).join("");
+      document.getElementById("kpiContainer").innerHTML = html;
+    }
+
+    // FILTRI & RICERCA AD ALTA VELOCITA
+    function onSearchInput() {
+      searchQuery = document.getElementById("memberSearchInput").value.trim().toLowerCase();
+      currentPage = 1;
+      applyFilters();
+    }
+
+    function setQuickFilter(fKey) {
+      activeFilter = fKey;
+      currentPage = 1;
+      document.querySelectorAll(".chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === fKey);
+      });
+      document.querySelectorAll(".kpi-card").forEach(c => {
+        c.classList.remove("active");
+      });
+      switchView("members");
+      applyFilters();
+    }
+
+    function filterByMacro(macro) {
+      setQuickFilter(macro === "SALA PESI" ? "Sala Pesi" : "Corsi");
+    }
+
+    function applyFilters() {
+      filteredMembers = allMembers.filter(m => {
+        if (searchQuery) {
+          const match = (m.nome && m.nome.toLowerCase().includes(searchQuery)) ||
+                        (m.telefono && m.telefono.includes(searchQuery)) ||
+                        (m.attivita && m.attivita.toLowerCase().includes(searchQuery)) ||
+                        (m.note && m.note.toLowerCase().includes(searchQuery));
+          if (!match) return false;
+        }
+
+        if (activeFilter === "Tutti") return true;
+        if (activeFilter === "Sala Pesi") return m.macro_area === "SALA PESI";
+        if (activeFilter === "Corsi") return m.macro_area === "CORSI";
+        if (activeFilter === "Scaduti") return m.status_abb === "expired" || m.status_abb === "carnet_empty";
+        if (activeFilter === "In Scadenza") return m.status_abb === "expiring";
+        if (activeFilter === "Certificati") return ["expired", "empty", "waiting"].includes(m.status_cert);
+        if (activeFilter === "AICS") return ["expired", "expiring"].includes(m.status_aics);
+        if (activeFilter === "Da Pagare") return m.is_da_pagare;
+        if (activeFilter === "Flag P") return m.p;
+        return true;
+      });
+
+      renderTable();
+    }
+
+    // RENDERING TABELLA A TUTTA LARGHEZZA
+    function renderTable() {
+      const tbody = document.getElementById("memberTableBody");
+      const total = filteredMembers.length;
+      const maxPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+      currentPage = Math.min(currentPage, maxPages);
+
+      const start = (currentPage - 1) * PAGE_SIZE;
+      const end = Math.min(start + PAGE_SIZE, total);
+      const items = filteredMembers.slice(start, end);
+
+      document.getElementById("pagInfoText").innerText = `Mostrati ${total > 0 ? start + 1 : 0}-${end} di ${total} soci  |  Pagina ${currentPage} di ${maxPages}`;
+      document.getElementById("btnPrevPage").disabled = (currentPage <= 1);
+      document.getElementById("btnNextPage").disabled = (currentPage >= maxPages);
+
+      if (items.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align: center; padding: 30px; color: var(--text-muted);">Nessun socio trovato con i filtri correnti.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = items.map(m => {
+        const attName = m.attivita ? m.attivita : "SALA PESI";
+        const attBadge = m.attivita ? `<span class="badge purple">${attName}</span>` : `<span class="badge gray">SALA PESI</span>`;
+        const pBadge = m.p ? `<span class="badge gold" style="margin-left: 3px;">P</span>` : '';
+        const daPagareAlert = m.is_da_pagare ? `<span style="color: var(--danger); font-weight: bold;">⚠️ ${m.note}</span>` : `<span style="color: var(--text-muted);">${m.note || '-'}</span>`;
+
+        // T-Shirt a 1 Click
+        const tsVal = (m.t_shirt || m.tshirt || "").trim();
+        const isDelivered = tsVal.toUpperCase().startsWith("SI");
+        const tshirtBadge = isDelivered 
+          ? `<span class="badge purple tshirt-btn" title="Consegnata (${tsVal}). Clicca per annullare" onclick="toggleTshirt(${m.id}, event)">👕 ${tsVal}</span>`
+          : `<span class="badge gray tshirt-btn" title="Clicca per segnare come CONSEGNATA OGGI" onclick="toggleTshirt(${m.id}, event)">👕 Da dare</span>`;
+
+        // Carnet Ingressi con Tasto Rapido -1
+        let abbBadge = "";
+        if (m.status_abb === "carnet") {
+          abbBadge = `
+            <div class="carnet-box">
+              <span class="badge purple">${m.label_abb}</span>
+              <button class="btn-carnet-sub" title="Scala 1 Ingresso" onclick="deductCarnet(${m.id}, event)">-1</button>
+            </div>
+          `;
+        } else if (m.status_abb === "carnet_empty") {
+          abbBadge = `<span class="badge danger">🎟️ Esaurito</span>`;
+        } else {
+          abbBadge = `<span class="badge ${m.color_abb}">${m.label_abb}</span>`;
+        }
+
+        return `
+          <tr>
+            <td class="member-name">${m.nome}</td>
+            <td class="member-euro">${m.euro ? m.euro + ' €' : '-'}</td>
+            <td>${attBadge}${pBadge}</td>
+            <td>${abbBadge}</td>
+            <td><span class="badge ${m.color_cert}">🩺 ${m.label_cert}</span></td>
+            <td><span class="badge ${m.color_aics}">🪪 ${m.label_aics}</span></td>
+            <td>${tshirtBadge}</td>
+            <td style="color: var(--text-secondary); font-family: monospace;">📞 ${m.telefono || '-'}</td>
+            <td>${daPagareAlert}</td>
+            <td style="text-align: right;">
+              <div class="action-btn-group" style="justify-content: flex-end;">
+                <button class="btn-act btn-renew" title="Rinnova Abbonamento con Listino o Recupero" onclick="openRenewModal(${m.id})">⚡ Rinnova</button>
+                <button class="btn-act btn-edit" title="Modifica Scheda" onclick="openMemberModal(${m.id})">✏️</button>
+                <button class="btn-act btn-del" title="Elimina" onclick="deleteMember(${m.id})">🗑️</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function prevPage() { if (currentPage > 1) { currentPage--; renderTable(); } }
+    function nextPage() { currentPage++; renderTable(); }
+
+    // T-SHIRT A 1 CLICK
+    async function toggleTshirt(memberId, event) {
+      if (event) event.stopPropagation();
+      try {
+        const res = await fetch("/api/member/toggle_tshirt", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: memberId, operator: currentOperator })
+        });
+        const json = await res.json();
+        if (json.success) {
+          showToast(json.message);
+          updateMemberInLocalList(json.member);
+          applyFilters();
+        }
+      } catch (e) {
+        showToast("Errore durante l'aggiornamento T-Shirt");
+      }
+    }
+
+    // CARNET - SCALA 1 INGRESSO A 1 CLICK
+    async function deductCarnet(memberId, event) {
+      if (event) event.stopPropagation();
+      try {
+        const res = await fetch("/api/member/deduct_carnet", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: memberId, operator: currentOperator })
+        });
+        const json = await res.json();
+        if (json.success) {
+          showToast(json.message);
+          updateMemberInLocalList(json.member);
+          applyFilters();
+        } else {
+          alert(json.message);
+        }
+      } catch (e) {
+        showToast("Errore durante lo scalo dell'ingresso");
+      }
+    }
+
+    function updateMemberInLocalList(updated) {
+      const idx = allMembers.findIndex(m => m.id === updated.id);
+      if (idx !== -1) allMembers[idx] = updated;
+    }
+
+    // MODALE RINNOVO CON LISTINO & RECUPERI
+    function openRenewModal(id) {
+      const m = allMembers.find(x => x.id === id);
+      if (!m) return;
+      currentRenewMember = m;
+
+      document.getElementById("renewModalTitle").innerText = `⚡ RINNOVO ABBONAMENTO: ${m.nome}`;
+      document.getElementById("renewCurrentExp").innerText = m.scad_abbonamento_str || "Nessuna scadenza";
+      document.getElementById("renewCustomDate").value = "";
+      document.getElementById("renewCustomPrice").value = m.euro || "40";
+      document.getElementById("renewCustomReason").value = "";
+
+      // Popola grid piani in base alla macro area
+      const isCorsi = (m.macro_area === "CORSI");
+      const plans = isCorsi ? (gymPricing.corsi || []) : (gymPricing.sala_pesi || []);
+
+      const grid = document.getElementById("renewPlansGrid");
+      grid.innerHTML = plans.map(p => {
+        let planLabel = p.name;
+        if (p.months === 12 && gymSettings && gymSettings.season_mode === 'SEPTEMBER_AUGUST' && gymSettings.annual_plan_type === 'END_OF_SEASON') {
+          planLabel = "Annuale Stagione (fino al 31/08)";
+        }
+        return `
+        <div class="renew-plan-card" onclick="submitQuickRenewPlan(${p.months || 0}, ${p.price || 0}, ${Boolean(p.is_carnet)}, ${p.entrances || 12})">
+          <div class="renew-plan-name">${planLabel}</div>
+          <div class="renew-plan-price">${p.price} €</div>
+        </div>
+      `}).join("");
+
+      document.getElementById("renewModal").style.display = "flex";
+    }
+
+    function closeRenewModal() {
+      document.getElementById("renewModal").style.display = "none";
+      currentRenewMember = null;
+    }
+
+    async function submitQuickRenewPlan(months, price, isCarnet, entrances) {
+      if (!currentRenewMember) return;
+      const payload = {
+        id: currentRenewMember.id,
+        operator: currentOperator,
+        months: months,
+        price: price,
+        is_carnet: isCarnet,
+        entrances: entrances
+      };
+      await executeRenew(payload);
+    }
+
+    async function submitCustomRenew() {
+      if (!currentRenewMember) return;
+      const customDate = document.getElementById("renewCustomDate").value.trim();
+      const price = document.getElementById("renewCustomPrice").value.trim();
+      const reason = document.getElementById("renewCustomReason").value.trim();
+
+      const payload = {
+        id: currentRenewMember.id,
+        operator: currentOperator,
+        custom_date: customDate,
+        price: price,
+        reason: reason
+      };
+      await executeRenew(payload);
+    }
+
+    async function executeRenew(payload) {
+      try {
+        const res = await fetch("/api/member/renew", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (json.success) {
+          allMembers = json.members;
+          renderKpis(json.kpis);
+          applyFilters();
+          closeRenewModal();
+          showToast(json.message || "Rinnovo completato con successo!");
+        } else {
+          alert(json.message);
+        }
+      } catch (e) {
+        showToast("Errore durante il rinnovo");
+      }
+    }
+
+    // ESPORTA ELENCO FILTRATO IN CSV / EXCEL
+    function exportCurrentFilteredList() {
+      if (filteredMembers.length === 0) {
+        alert("Nessun socio da esportare nella vista corrente.");
+        return;
+      }
+
+      const headers = ["Cognome e Nome", "Quota", "Attivita", "Scadenza Abbonamento", "Certificato Medico", "Tessera AICS", "T-Shirt", "Telefono", "Note"];
+      const rows = filteredMembers.map(m => [
+        `"${(m.nome || '').replace(/"/g, '""')}"`,
+        `"${m.euro || ''}"`,
+        `"${(m.attivita || 'SALA PESI').replace(/"/g, '""')}"`,
+        `"${m.scad_abbonamento_str || ''}"`,
+        `"${m.scad_cert_str || ''}"`,
+        `"${m.scad_aics_str || ''}"`,
+        `"${(m.t_shirt || m.tshirt || m.tshirt_label || '').replace(/"/g, '""')}"`,
+        `"${m.telefono || ''}"`,
+        `"${(m.note || '').replace(/"/g, '""')}"`
+      ]);
+
+      let csvContent = "\uFEFF" + headers.join(";") + "\n";
+      rows.forEach(r => { csvContent += r.join(";") + "\n"; });
+
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.setAttribute("href", url);
+      link.setAttribute("download", `Enjoy_Fitness_Soci_${activeFilter.replace(/\s+/g, '_')}_${new Date().toISOString().slice(0,10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast(`Esportati ${filteredMembers.length} soci in formato CSV/Excel!`);
+    }
+
+    // ELIMINA SOCIO
+    async function deleteMember(id) {
+      const m = allMembers.find(x => x.id === id);
+      if (!m) return;
+      if (!confirm(`Sei sicuro di voler eliminare definitivamente il socio '${m.nome}'?`)) return;
+
+      const res = await fetch("/api/member/delete", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: id, operator: currentOperator })
+      });
+      const json = await res.json();
+      if (json.success) {
+        allMembers = json.members;
+        renderKpis(json.kpis);
+        applyFilters();
+        showToast(`Socio ${m.nome} eliminato.`);
+      }
+    }
+
+    // MODALE NUOVO / MODIFICA SOCIO
+    function openMemberModal(id) {
+      const modal = document.getElementById("memberModal");
+      const title = document.getElementById("modalTitle");
+
+      if (id) {
+        const m = allMembers.find(x => x.id === id);
+        title.innerText = `MODIFICA SCHEDA SOCIO: ${m.nome}`;
+        document.getElementById("fId").value = m.id;
+        document.getElementById("fNome").value = m.nome;
+        document.getElementById("fTel").value = m.telefono || "";
+        document.getElementById("fEuro").value = m.euro || "";
+        document.getElementById("fAttivita").value = m.attivita || "";
+        document.getElementById("fFlagP").checked = Boolean(m.p);
+        document.getElementById("fScadAbb").value = m.scad_abbonamento_str || "";
+        document.getElementById("fScadCert").value = m.scad_cert_str || "";
+        document.getElementById("fScadAics").value = m.scad_aics_str || "";
+        document.getElementById("fTshirt").value = m.t_shirt || m.tshirt || "";
+        document.getElementById("fNote").value = m.note || "";
+      } else {
+        title.innerText = "ISCRIZIONE NUOVO SOCIO";
+        document.getElementById("fId").value = "";
+        document.getElementById("fNome").value = "";
+        document.getElementById("fTel").value = "";
+        document.getElementById("fEuro").value = "45";
+        document.getElementById("fAttivita").value = "";
+        document.getElementById("fFlagP").checked = false;
+        document.getElementById("fScadAbb").value = "";
+        document.getElementById("fScadCert").value = "";
+        document.getElementById("fScadAics").value = (gymSettings && gymSettings.season_expiry_date) || "31/08/2027";
+        document.getElementById("fTshirt").value = "Da dare";
+        document.getElementById("fNote").value = "";
+      }
+
+      modal.style.display = "flex";
+    }
+
+    function closeMemberModal() { document.getElementById("memberModal").style.display = "none"; }
+
+    async function submitMemberForm() {
+      const nome = document.getElementById("fNome").value.trim().toUpperCase();
+      if (!nome) { alert("Inserisci il Cognome e Nome!"); return; }
+
+      const rawId = document.getElementById("fId").value;
+      const memberObj = {
+        id: rawId ? parseInt(rawId) : null,
+        nome: nome,
+        telefono: document.getElementById("fTel").value.trim(),
+        euro: document.getElementById("fEuro").value.trim(),
+        attivita: document.getElementById("fAttivita").value.trim(),
+        p: document.getElementById("fFlagP").checked,
+        scad_abbonamento_str: document.getElementById("fScadAbb").value.trim(),
+        scad_cert_str: document.getElementById("fScadCert").value.trim(),
+        scad_aics_str: document.getElementById("fScadAics").value.trim(),
+        t_shirt: document.getElementById("fTshirt").value.trim(),
+        tshirt: document.getElementById("fTshirt").value.trim(),
+        note: document.getElementById("fNote").value.trim()
+      };
+
+      const res = await fetch("/api/member/save", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ member: memberObj, operator: currentOperator })
+      });
+      const json = await res.json();
+      if (json.success) {
+        allMembers = json.members;
+        renderKpis(json.kpis);
+        applyFilters();
+        closeMemberModal();
+        showToast(`Dati di ${nome} salvati su Excel!`);
+      } else {
+        alert(json.message);
+      }
+    }
+
+    // HELPER DATE MODALE
+    function addMonthsToAbb(m) {
+      const f = document.getElementById("fScadAbb");
+      const cur = f.value.trim();
+      let base = new Date();
+      if (cur) {
+        const parts = cur.split('/');
+        if (parts.length === 3) base = new Date(parts[2], parts[1] - 1, parts[0]);
+      }
+      base.setDate(base.getDate() + (30 * m));
+      f.value = `${String(base.getDate()).padStart(2,'0')}/${String(base.getMonth()+1).padStart(2,'0')}/${base.getFullYear()}`;
+    }
+
+    function setOneYearDate(elemId) {
+      const now = new Date();
+      now.setFullYear(now.getFullYear() + 1);
+      document.getElementById(elemId).value = `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()}`;
+    }
+
+    function setTodayTshirt() {
+      const now = new Date();
+      document.getElementById("fTshirt").value = `SI ${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()}`;
+    }
+
+    function appendNote(tag) {
+      const f = document.getElementById("fNote");
+      f.value = f.value ? `${f.value} - ${tag}` : tag;
+    }
+
+    function removeDaPagare() {
+      const f = document.getElementById("fNote");
+      f.value = f.value.replace(/da\s+pagare/gi, "").trim();
+    }
+
+    // CHECK-IN RAPIDO
+    function onCheckinInput() {
+      const q = document.getElementById("checkinInput").value.trim().toLowerCase();
+      const card = document.getElementById("checkinResultCard");
+      if (!q) { card.style.display = "none"; selectedCheckinMember = null; return; }
+
+      const match = allMembers.find(m => m.nome.toLowerCase().includes(q) || (m.telefono && m.telefono.includes(q)));
+      if (!match) { card.style.display = "none"; selectedCheckinMember = null; return; }
+
+      selectedCheckinMember = match;
+      card.style.display = "flex";
+
+      const banner = document.getElementById("checkinBanner");
+      banner.className = `pass-banner ${match.checkin_status}`;
+      banner.innerText = match.checkin_msg;
+
+      document.getElementById("ckNome").innerText = match.nome;
+      document.getElementById("ckAttivita").innerText = match.attivita || "SALA PESI";
+      document.getElementById("ckAbb").innerText = match.label_abb;
+      document.getElementById("ckCert").innerText = match.label_cert;
+      document.getElementById("ckAics").innerText = match.label_aics;
+      document.getElementById("ckNote").innerText = match.note || "-";
+
+      const btnCarnet = document.getElementById("ckBtnCarnet");
+      if (match.status_abb === "carnet") {
+        btnCarnet.style.display = "block";
+        btnCarnet.innerText = `🎟️ Scala 1 Ingresso (${match.carnet_remaining} rimasti)`;
+      } else {
+        btnCarnet.style.display = "none";
+      }
+
+      document.getElementById("ckBtnRenew").style.display = (match.checkin_status === "ALLOWED") ? "none" : "block";
+    }
+
+    async function checkinDeductCarnet() {
+      if (selectedCheckinMember) {
+        await deductCarnet(selectedCheckinMember.id);
+        onCheckinInput();
+      }
+    }
+
+    function checkinOpenRenew() {
+      if (selectedCheckinMember) {
+        openRenewModal(selectedCheckinMember.id);
+      }
+    }
+
+    // STATISTICHE & BI
+    async function loadAnalytics() {
+      try {
+        const res = await fetch("/api/analytics");
+        const json = await res.json();
+        if (json.success && json.analytics) {
+          const a = json.analytics;
+          document.getElementById("stTotal").innerText = a.total;
+          document.getElementById("stActive").innerText = `${a.active} soci`;
+          document.getElementById("stRetention").innerText = `${a.retention_rate} %`;
+          document.getElementById("stUnpaid").innerText = `${a.unpaid_count} soci`;
+          document.getElementById("stUnpaidEuro").innerText = `Totale: ~${a.unpaid_euro} € in sospeso`;
+
+          document.getElementById("stPesiCount").innerText = `${a.sala_pesi_count} soci (${a.sala_pesi_pct}%)`;
+          document.getElementById("stPesiBar").style.width = `${a.sala_pesi_pct}%`;
+          document.getElementById("stCorsiCount").innerText = `${a.corsi_count} soci (${a.corsi_pct}%)`;
+          document.getElementById("stCorsiBar").style.width = `${a.corsi_pct}%`;
+
+          document.getElementById("stMedValid").innerText = a.medical_valid;
+          document.getElementById("stMedExpiring").innerText = a.medical_expiring;
+          document.getElementById("stMedExpired").innerText = a.medical_expired;
+          document.getElementById("stMedMissing").innerText = a.medical_missing;
+        }
+      } catch (e) {
+        console.error("Errore analytics:", e);
+      }
+    }
+
+    // IMPOSTAZIONI - LISTINI UI
+    function renderPricingUI() {
+      const spContainer = document.getElementById("pricingSalaPesiContainer");
+      const crContainer = document.getElementById("pricingCorsiContainer");
+      if (!spContainer || !crContainer) return;
+
+      const spPlans = gymPricing.sala_pesi || [];
+      spContainer.innerHTML = spPlans.map((p, idx) => `
+        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-main); padding:8px 12px; border-radius:6px;">
+          <span>${p.name}</span>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <input type="number" class="form-control" style="width:80px; text-align:right;" id="sp_p_${idx}" value="${p.price}">
+            <span>€</span>
+          </div>
+        </div>
+      `).join("");
+
+      const crPlans = gymPricing.corsi || [];
+      crContainer.innerHTML = crPlans.map((p, idx) => `
+        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-main); padding:8px 12px; border-radius:6px;">
+          <span>${p.name}</span>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <input type="number" class="form-control" style="width:80px; text-align:right;" id="cr_p_${idx}" value="${p.price}">
+            <span>€</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function savePricingFromUI() {
+      (gymPricing.sala_pesi || []).forEach((p, idx) => {
+        const val = document.getElementById(`sp_p_${idx}`);
+        if (val) p.price = parseFloat(val.value) || p.price;
+      });
+      (gymPricing.corsi || []).forEach((p, idx) => {
+        const val = document.getElementById(`cr_p_${idx}`);
+        if (val) p.price = parseFloat(val.value) || p.price;
+      });
+
+      const res = await fetch("/api/pricing/save", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pricing: gymPricing, operator: currentOperator })
+      });
+      const json = await res.json();
+      if (json.success) {
+        gymPricing = json.pricing;
+        showToast("Listino Prezzi salvato con successo!");
+      }
+    }
+
+    // IMPOSTAZIONI - CORSI & ISTRUTTORI UI
+    function renderActivitiesUI() {
+      const actContainer = document.getElementById("activitiesListContainer");
+      const instContainer = document.getElementById("instructorsListContainer");
+      if (!actContainer || !instContainer) return;
+
+      const acts = gymActivities.activities || [];
+      actContainer.innerHTML = acts.map((a, idx) => `
+        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-main); padding:8px 12px; border-radius:6px;">
+          <span class="badge ${a.color || 'purple'}">${a.name}</span>
+          <span style="font-size:11px; color:var(--text-secondary);">${a.instructor || 'Non assegnato'}</span>
+        </div>
+      `).join("");
+
+      const insts = gymActivities.instructors || [];
+      instContainer.innerHTML = insts.map((i, idx) => `
+        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-main); padding:8px 12px; border-radius:6px;">
+          <span><b>${i.name}</b></span>
+          <span style="font-size:11px; color:var(--gold);">${i.notes || ''}</span>
+        </div>
+      `).join("");
+    }
+
+    function addNewActivity() {
+      const inp = document.getElementById("newActName");
+      const name = inp.value.trim().toUpperCase();
+      if (!name) return;
+      if (!gymActivities.activities) gymActivities.activities = [];
+      gymActivities.activities.push({
+        id: "act_" + Date.now(),
+        name: name,
+        instructor: "Staff Enjoy",
+        color: "purple"
+      });
+      inp.value = "";
+      renderActivitiesUI();
+    }
+
+    function addNewInstructor() {
+      const inp = document.getElementById("newInstName");
+      const name = inp.value.trim();
+      if (!name) return;
+      if (!gymActivities.instructors) gymActivities.instructors = [];
+      gymActivities.instructors.push({
+        id: "inst_" + Date.now(),
+        name: name,
+        phone: "",
+        notes: "Trainer"
+      });
+      inp.value = "";
+      renderActivitiesUI();
+    }
+
+    async function saveActivitiesFromUI() {
+      const res = await fetch("/api/activities/save", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ activities: gymActivities, operator: currentOperator })
+      });
+      const json = await res.json();
+      if (json.success) {
+        gymActivities = json.activities;
+        showToast("Corsi & Istruttori salvati con successo!");
+      }
+    }
+
+    // IMPOSTAZIONI - STAGIONE & SCADENZE UI
+    function renderSeasonSettingsUI() {
+      if (!gymSettings) return;
+      const modeSel = document.getElementById("cfgSeasonMode");
+      const curSeason = document.getElementById("cfgCurrentSeason");
+      const expDate = document.getElementById("cfgSeasonExpiryDate");
+      const planType = document.getElementById("cfgAnnualPlanType");
+      const autoAics = document.getElementById("cfgAutoAics");
+      const badge = document.getElementById("seasonCurrentBadge");
+
+      if (modeSel && gymSettings.season_mode) modeSel.value = gymSettings.season_mode;
+      if (curSeason && gymSettings.current_season) curSeason.value = gymSettings.current_season;
+      if (expDate && gymSettings.season_expiry_date) expDate.value = gymSettings.season_expiry_date;
+      if (planType && gymSettings.annual_plan_type) planType.value = gymSettings.annual_plan_type;
+      if (autoAics && gymSettings.auto_aics_end_of_season !== undefined) autoAics.checked = Boolean(gymSettings.auto_aics_end_of_season);
+      if (badge && gymSettings.season_label) badge.innerText = gymSettings.season_label;
+    }
+
+    function onSeasonModeChange() {
+      const mode = document.getElementById("cfgSeasonMode").value;
+      const expDate = document.getElementById("cfgSeasonExpiryDate");
+      const badge = document.getElementById("seasonCurrentBadge");
+      if (mode === "SEPTEMBER_AUGUST") {
+        expDate.value = "31/08/2027";
+        badge.innerText = "Settembre - Agosto (A.S.D.)";
+      } else if (mode === "JANUARY_DECEMBER") {
+        expDate.value = "31/12/2026";
+        badge.innerText = "Gennaio - Dicembre (Solare)";
+      } else {
+        expDate.value = "365 Giorni Liberi";
+        badge.innerText = "12 Mesi Flessibili";
+      }
+    }
+
+    async function saveSeasonSettingsFromUI() {
+      const mode = document.getElementById("cfgSeasonMode").value;
+      const curSeason = document.getElementById("cfgCurrentSeason").value.trim();
+      const expDate = document.getElementById("cfgSeasonExpiryDate").value.trim();
+      const planType = document.getElementById("cfgAnnualPlanType").value;
+      const autoAics = document.getElementById("cfgAutoAics").checked;
+
+      const labels = {
+        "SEPTEMBER_AUGUST": "Settembre - Agosto (A.S.D.)",
+        "JANUARY_DECEMBER": "Gennaio - Dicembre (Solare)",
+        "ROLLING_365": "Anno Mobile (365 Giorni)"
+      };
+
+      gymSettings = {
+        season_mode: mode,
+        season_label: labels[mode] || mode,
+        current_season: curSeason,
+        season_expiry_date: expDate,
+        annual_plan_type: planType,
+        auto_aics_end_of_season: autoAics
+      };
+
+      const res = await fetch("/api/settings/save", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ settings: gymSettings, operator: currentOperator })
+      });
+      const json = await res.json();
+      if (json.success) {
+        gymSettings = json.settings;
+        renderSeasonSettingsUI();
+        showToast("Impostazioni Stagione & Scadenze salvate!");
+      }
+    }
+
+    function setSeasonAics() {
+      const date = (gymSettings && gymSettings.season_expiry_date) || "31/08/2027";
+      document.getElementById("fScadAics").value = date;
+    }
+
+    function setSeasonAbb() {
+      const date = (gymSettings && gymSettings.season_expiry_date) || "31/08/2027";
+      document.getElementById("fScadAbb").value = date;
+    }
+
+    // CHIUSURA FERIE DI MASSA
+    function calculateHolidayPreview() {
+      const days = parseInt(document.getElementById("holDays").value);
+      const macro = document.getElementById("holMacro").value;
+      const reason = document.getElementById("holReason").value.trim();
+
+      const eligible = allMembers.filter(m => {
+        if (m.status_abb === "carnet" || m.status_abb === "carnet_empty") return false;
+        if (macro !== "ALL" && m.macro_area !== macro) return false;
+        if (!m.scad_abbonamento_dt) return false;
+        const notes = m.note || "";
+        if (notes.includes(reason.toUpperCase())) return false;
+        return true;
+      });
+
+      const box = document.getElementById("holPreviewBox");
+      box.style.display = "block";
+      box.innerHTML = `
+        <div style="color:var(--gold); font-weight:bold; margin-bottom:6px;">📋 Risultato Anteprima:</div>
+        <div>Trovati <b>${eligible.length} soci attivi</b> da prorogare di <b>+${days} giorni</b>.</div>
+        <div style="font-size:11px; color:var(--text-secondary); margin-top:4px;">
+          Verrà creato un backup preventivo prima di salvare. Clicca su 'Applica Proroga di Massa' per procedere.
+        </div>
+      `;
+    }
+
+    async function applyHolidayExtension() {
+      const days = parseInt(document.getElementById("holDays").value);
+      const macro = document.getElementById("holMacro").value;
+      const reason = document.getElementById("holReason").value.trim();
+
+      if (!confirm(`Sei sicuro di voler prorogare di ${days} giorni tutti i soci selezionati per '${reason}'?`)) return;
+
+      const res = await fetch("/api/holidays/apply", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ days: days, reason: reason, macro: macro, operator: currentOperator })
+      });
+      const json = await res.json();
+      if (json.success) {
+        allMembers = json.members;
+        renderKpis(json.kpis);
+        applyFilters();
+        alert(json.message);
+        document.getElementById("holPreviewBox").style.display = "none";
+      } else {
+        alert(json.message);
+      }
+    }
+
+    async function rollbackHolidayExtension() {
+      if (!confirm("Vuoi davvero annullare l'ultima proroga di ferie e ripristinare le date precedenti?")) return;
+      const res = await fetch("/api/holidays/rollback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ operator: currentOperator })
+      });
+      const json = await res.json();
+      alert(json.message);
+      if (json.success) {
+        allMembers = json.members;
+        renderKpis(json.kpis);
+        applyFilters();
+      }
+    }
+
+    function switchSettingsTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+      event.target.classList.add("active");
+      document.getElementById(`tab-${tabName}`).classList.add("active");
+    }
+
+    // AUDIT LOG
+    async function loadAuditLog() {
+      const res = await fetch("/api/audit");
+      const json = await res.json();
+      const tbody = document.getElementById("auditTableBody");
+      if (json.success && json.audit) {
+        tbody.innerHTML = json.audit.map(a => `
+          <tr>
+            <td style="font-family: monospace; color: var(--gold);">${a.timestamp}</td>
+            <td><b>${a.operator}</b></td>
+            <td><span class="badge info">${a.action}</span></td>
+            <td>${a.details}</td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    // GESTIONE VISTE
+    function switchView(viewName) {
+      document.querySelectorAll(".view-section").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+
+      const targetView = document.getElementById(`view-${viewName}`);
+      if (targetView) targetView.classList.add("active");
+
+      const navBtn = document.getElementById(`nav-${viewName}`);
+      if (navBtn) navBtn.classList.add("active");
+
+      if (viewName === "audit") loadAuditLog();
+      if (viewName === "analytics") loadAnalytics();
+      if (viewName === "settings") { renderPricingUI(); renderActivitiesUI(); }
+      if (viewName === "checkin") {
+        document.getElementById("checkinInput").focus();
+      }
+    }
+
+    // MODALE INFO & RELEASE
+    function openReleaseModal() { document.getElementById("releaseModal").style.display = "flex"; }
+    function closeReleaseModal() { document.getElementById("releaseModal").style.display = "none"; }
+
+    // OPERATORE
+    function openOperatorModal() { document.getElementById("operatorModal").style.display = "flex"; }
+    function closeOperatorModal() { document.getElementById("operatorModal").style.display = "none"; }
+    function selectOperator(name) {
+      currentOperator = name;
+      document.getElementById("currentOperatorText").innerText = name;
+      closeOperatorModal();
+      showToast(`Accesso effettuato come ${name}`);
+    }
+    function promptAdminPassword() {
+      const pwd = prompt("Inserisci password Amministratore (default: admin):");
+      if (pwd === "admin") {
+        selectOperator("Admin");
+      } else if (pwd !== null) {
+        alert("Password errata!");
+      }
+    }
+
+    // CONTROLLI FINESTRA
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+    function minimizeApp() {
+      showToast("Suggerimento: usa la barra delle applicazioni o premi il tasto Windows!");
+    }
+    async function closeApp() {
+      if (confirm("Vuoi chiudere l'applicazione Enjoy Fit Desk?")) {
+        try {
+          fetch("/api/shutdown", { method: "POST" });
+        } catch (e) {}
+        window.close();
+      }
+    }
+
+    // TOAST NOTIFICA
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.innerText = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2800);
+    }
+  </script>
+</body>
+</html>

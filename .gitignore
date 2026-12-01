@@ -1,0 +1,11 @@
+*.xlsx
+gym_data/
+fitdesk/gym_data/
+backup/
+*.zip
+.env
+__pycache__/
+*.pyc
+build/
+dist/
+.venv/
