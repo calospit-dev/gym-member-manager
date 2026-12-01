@@ -27,3 +27,8 @@ python main.py
 ## Licenza
 
 MIT
+
+## Evoluzione e Changelog
+
+- **Fase 1 — Registro Excel e GUI Desktop:** Gestione anagrafica soci e sincronizzazione `.xlsx` con CustomTkinter.
+- **Fase 2 — Accesso per Ruoli e Launcher Web (`v1.0.0`):** Aggiunta separazione ruoli Admin/Segreteria e interfaccia web locale (`fitdesk/`).

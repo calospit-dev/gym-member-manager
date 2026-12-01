@@ -27,3 +27,8 @@ python main.py
 ## License
 
 MIT
+
+## Evolution & Changelog
+
+- **Phase 1 — Excel Registry & Desktop UI:** Core member management and `.xlsx` synchronization built with CustomTkinter.
+- **Phase 2 — Role Access & Web Launcher (`v1.0.0`):** Added admin/secretary role separation and local web interface (`fitdesk/`).
